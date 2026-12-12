@@ -548,7 +548,14 @@ function renderPage() {
    6. ฟังก์ชันตั้งค่าลิงก์ (อ่านจาก CONFIG)
    ========================================================== */
 function setupLinks() {
+  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  if (isMobile) {
   $("#email-link").href = "mailto:" + CONFIG.email;
+  } else {
+    $("#email-link").href = "https://mail.google.com/mail/?view=cm&fl=1&to=" + CONFIG.email;
+    $("#email-link").target = "_blank";
+    $("#email-link").rel = "noopener noreferrer";
+  }
   $("#email-link").textContent = CONFIG.email;
 
   $("#phone-link").href = "tel:" + CONFIG.phone.replace(/-/g, "");
