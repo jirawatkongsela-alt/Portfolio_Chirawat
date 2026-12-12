@@ -192,6 +192,10 @@ h2 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-sp
 .toast { min-height: 1.7em; margin-top: 12px; font-weight: 500; color: var(--accent); }
 
 footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+.footer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -304,8 +308,8 @@ footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); border-top:
       <div class="contact-list">
         <div><span data-text="phoneLabel"></span><a id="phone-link" href="#contact"></a></div>
         <div><span>LINE</span><a id="line-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
-        <div><span>LinkedIn</span><a id="linkedin-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
-        <div><span>GitHub</span><a id="github-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
+        <!-- <div><span>LinkedIn</span><a id="linkedin-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
+        <div><span>GitHub</span><a id="github-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div> -->
         <div><span data-text="locationLabel"></span><span data-text="locationValue"></span></div>
       </div>
 
@@ -320,7 +324,13 @@ footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); border-top:
 
 <!-- G. ส่วนท้าย -->
 <footer>
-  <div class="container" data-text="footer"></div>
+  <div class="container footer-row">
+    <span data-text="footer"></span>
+    <div class="footer-links">
+      <a id="linkedin-link" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a id="github-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
 </footer>
 
 
@@ -565,10 +575,7 @@ function setupLinks() {
   $("#line-link").textContent = CONFIG.lineId;
 
   $("#linkedin-link").href = CONFIG.linkedin;
-  $("#linkedin-link").textContent = CONFIG.linkedin.replace("https://www.", "");
-
   $("#github-link").href = CONFIG.github;
-  $("#github-link").textContent = CONFIG.github.replace("https://", "");
 
   $("#resume-download").href = CONFIG.resumeUrl;
 }
