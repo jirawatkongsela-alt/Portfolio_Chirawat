@@ -303,6 +303,7 @@ footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); border-top:
 
       <div class="contact-list">
         <div><span data-text="phoneLabel"></span><a id="phone-link" href="#contact"></a></div>
+        <div><span>LINE</span><a id="line-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
         <div><span>LinkedIn</span><a id="linkedin-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
         <div><span>GitHub</span><a id="github-link" href="#contact" target="_blank" rel="noopener noreferrer"></a></div>
         <div><span data-text="locationLabel"></span><span data-text="locationValue"></span></div>
@@ -330,7 +331,7 @@ footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); border-top:
 const CONFIG = {
   email:     "chirawatk0ngsela@gmail.com",
   phone:     "092-638-9112",
-  Line ID:    "https://line.me/ti/p/BaAXwsQtxk",
+  LineID:      "john_line1122",
   linkedin:  "https://www.linkedin.com/in/chirawat-kongsela-ab8495450/",
   github:    "https://github.com/jirawatkongsela-alt",
   resumeUrl: "https://jirawatkongsela-alt.github.io/Portfolio_Chirawat/MYresume.pdf",
@@ -444,7 +445,7 @@ const TEXT = {
     locationValue: "Nakhon Ratchasima, Thailand",
     copyEmail: "Copy email",
     // copied: "Email copied",
-    footer: "© 2026 Thanakorn Jaidee"
+    footer: "© 2026 Chirawat Kongsela"
   }
 };
 
@@ -552,6 +553,9 @@ function setupLinks() {
 
   $("#phone-link").href = "tel:" + CONFIG.phone.replace(/-/g, "");
   $("#phone-link").textContent = CONFIG.phone;
+
+  $("#line-link").href = "https://line.me/ti/p/~" + CONFIG.lineId;
+  $("#line-link").textContent = CONFIG.lineId;
 
   $("#linkedin-link").href = CONFIG.linkedin;
   $("#linkedin-link").textContent = CONFIG.linkedin.replace("https://www.", "");
