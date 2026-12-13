@@ -2,32 +2,35 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>บันทึกกิจกรรม</title>
-<meta name="claude:search" content="เว็บแสดงกิจกรรมหลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 มีภาพหมู่และภาพศึกษาดูงานเรียงต่อกันพร้อมคำอธิบายใต้ภาพ ระยะเวลา สถานที่ ผู้จัด สิ่งที่ได้เรียนรู้ ข้อมูลเพิ่มเติม และปุ่มลิงก์ ใช้เป็นแฟ้มสะสมงานหรือบันทึกกิจกรรม มีปุ่มสลับภาษาไทยและอังกฤษ และเปลี่ยนภาษาตามเว็บก่อนหน้าได้">
+<title>บันทึกกิจกรรม | Chirawat Kongsela</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================
+   1. ชุดสีและค่าพื้นฐาน (ปรับให้เข้ากับหน้า Portfolio หลัก)
+   ========================================================== */
 :root{
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#fafaf7; --ink:#14181a; --muted:#677074; --line:#e3e5df;
-  --accent:#0d7a64; --soft:#e4f1ed; --ph:#eef0ea;
+  --bg:#fafbfc; --ink:#0e1525; --muted:#5b6578; --line:#e3e7ee;
+  --accent:#2447f5; --soft:#eef1ff; --ph:#f1f4f9;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#0f1413; --ink:#eef2f0; --muted:#97a4a0; --line:#252e2c;
-    --accent:#5fd0b6; --soft:#16302a; --ph:#18211f;
+    --bg:#0b111e; --ink:#eef2fa; --muted:#98a3b8; --line:#222c42;
+    --accent:#7f96ff; --soft:#18213a; --ph:#121a2b;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0f1413; --ink:#eef2f0; --muted:#97a4a0; --line:#252e2c;
-  --accent:#5fd0b6; --soft:#16302a; --ph:#18211f;
+  --bg:#0b111e; --ink:#eef2fa; --muted:#98a3b8; --line:#222c42;
+  --accent:#7f96ff; --soft:#18213a; --ph:#121a2b;
 }
+
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -54,7 +57,7 @@ h1{margin:0 0 40px;font-size:clamp(30px,6.2vw,50px);line-height:1.3;font-weight:
 .shot img{display:block;width:100%;height:auto;transition:transform .5s ease}
 .shot:hover img{transform:scale(1.025)}
 .shot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.ph{aspect-ratio:3/2;display:grid;place-items:center;font-size:64px}
+.ph{aspect-ratio:3/2;display:grid;place-items:center;font-size:15px;color:var(--muted);text-align:center;padding:24px}
 .caption{display:flex;gap:14px;margin:14px 4px 0;font-size:15px;line-height:1.6;color:var(--muted)}
 .caption .n{flex:none;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
 .caption .t{flex:1;min-width:0}
@@ -68,7 +71,6 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
 .learn li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:15px}
 .learn li span{padding-top:4px}
 .more-text{margin:0;color:var(--muted);font-size:18px}
-
 
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -90,14 +92,14 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
 .contact-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
 .contact h2{margin:0;font-size:26px;color:#fff}
 .contact .intro{margin:0;color:#94a0bf}
-.email-link{display:inline-block;margin:22px 0 30px;padding-bottom:6px;font-size:clamp(21px,5vw,40px);font-weight:500;line-height:1.3;color:#fff;text-decoration:none;border-bottom:2px solid #7c84ff;word-break:break-all}
+.email-link{display:inline-block;margin:22px 0 30px;padding-bottom:6px;font-size:clamp(21px,5vw,40px);font-weight:500;line-height:1.3;color:#fff;text-decoration:none;border-bottom:2px solid #7f96ff;word-break:break-all}
 .email-link:hover{border-bottom-color:#aab0ff}
 .contact-list > div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:21px 0;border-bottom:1px solid #1d2543}
 .contact-list > div:first-child{border-top:1px solid #1d2543}
 .contact-list span:first-child{color:#94a0bf}
 .contact-list a,.contact-list span:last-child{color:#f4f6ff;text-decoration:none;text-align:right}
 .contact-list a:hover{text-decoration:underline;text-underline-offset:5px}
-.contact a:focus-visible,.footer a:focus-visible{outline:3px solid #7c84ff;outline-offset:4px;border-radius:4px}
+.contact a:focus-visible,.footer a:focus-visible{outline:3px solid #7f96ff;outline-offset:4px;border-radius:4px}
 .footer{background:#0a0f1d;color:#94a0bf;border-top:1px solid #1d2543;font-size:15px}
 .footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:30px;padding-bottom:34px}
 .footer-links{display:flex;gap:24px}
@@ -108,17 +110,18 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
 .lang{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));display:inline-flex;gap:2px;padding:3px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px}
 .lang button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted);background:none;border:0;border-radius:999px;padding:5px 13px;cursor:pointer;transition:background .2s ease,color .2s ease}
 .lang button:hover{color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .lang button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:420px){.back{padding:8px 13px 8px 11px}.back .bt{display:none}}
 
-#lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,11,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));cursor:zoom-out}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,18,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));cursor:zoom-out}
 #lb[hidden]{display:none}
 #lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px}
 #lb .lb-caption{margin:0;color:#dfe6e3;font-size:15px;text-align:center;max-width:70ch}
 </style>
 </head>
 <body>
+
 <!-- ปุ่มลอย: ย้อนกลับ (ซ้าย) และเปลี่ยนภาษา (ขวา) -->
 <button id="back-button" class="back" type="button"><span class="ar" aria-hidden="true">←</span><span class="bt" data-ui="back"></span></button>
 <div id="lang-switch" class="lang" role="group" aria-label="Language / ภาษา">
@@ -140,10 +143,10 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
     <div class="meta-item"><div class="meta-label" data-ui="organizer"></div><div class="meta-value" data-activity="organizer"></div></div>
   </div>
 
-  <!-- รูปภาพ (สร้างจากข้อมูล PHOTOS ด้วยฟังก์ชัน buildGallery) -->
+  <!-- รูปภาพ -->
   <div id="gallery" class="gallery"></div>
 
-  <!-- สิ่งที่ได้เรียนรู้ (สร้างจากข้อมูล LEARNED ด้วยฟังก์ชัน buildLearnedList) -->
+  <!-- สิ่งที่ได้เรียนรู้ -->
   <div class="section learn rv">
     <h2 data-ui="learned"></h2>
     <ol id="learned-list"></ol>
@@ -193,7 +196,7 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
    1) ข้อมูลกิจกรรม (แก้ข้อความ รูป วันที่ได้ตรงนี้)
    ============================================================ */
 const ACTIVITY = {
-  title:     {"th": "หลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 (วพศ. 9)", "en": "Energy Science Program for University Students, Batch 9"},
+  title:     {"th": "หลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 (วพศ. 9)", "en": "Energy Science Program for University Students, Batch 9 (STEA 9)"},
   period:    {"th": "8 – 12 มิถุนายน 2569", "en": "8 – 12 June 2026"},
   place:     {"th": "สถาบันวิทยาการพลังงาน และสถานที่ศึกษาดูงานหลายแห่ง", "en": "Thailand Energy Academy and several site-visit locations"},
   organizer: {"th": "สถาบันวิทยาการพลังงาน (Thailand Energy Academy)", "en": "Thailand Energy Academy"},
@@ -203,23 +206,125 @@ const ACTIVITY = {
 };
 
 /* สิ่งที่ได้เรียนรู้: ใส่ไทยและอังกฤษข้อละคู่กัน (จำนวนข้อต้องเท่ากัน) */
-const LEARNED = {"th": ["(พิมพ์สิ่งที่ได้เรียนรู้ข้อที่ 1)", "(พิมพ์สิ่งที่ได้เรียนรู้ข้อที่ 2)", "(พิมพ์สิ่งที่ได้เรียนรู้ข้อที่ 3)"], "en": ["(Write what you learned: item 1)", "(Write what you learned: item 2)", "(Write what you learned: item 3)"]};
+const LEARNED = {
+  "th": [
+    "เข้าใจภาพรวมและห่วงโซ่คุณค่า (Value Chain) ของอุตสาหกรรมพลังงานและปิโตรเคมี ตั้งแต่อุตสาหกรรมต้นน้ำ การกลั่นน้ำมัน คลังน้ำมัน ไปจนถึงการผลิตไฟฟ้าในโรงไฟฟ้าจริง",
+    "เรียนรู้แนวทางการเปลี่ยนผ่านด้านพลังงานสู่ความเป็นกลางทางคาร์บอน (Net Zero Emissions) เทคโนโลยีพลังงานสะอาด และการประยุกต์ใช้แนวคิดเศรษฐกิจหมุนเวียน (Circular Living) ในภาคอุตสาหกรรม",
+    "พัฒนาทักษะการวิเคราะห์เชิงระบบ การคิดเชิงกลยุทธ์ และการทำงานร่วมกับเพื่อนนักศึกษาต่างสถาบัน ผ่านการระดมสมองและนำเสนอโครงการกลุ่มภายใต้กรอบเวลาที่จำกัด"
+  ],
+  "en": [
+    "Gained a comprehensive understanding of the energy and petrochemical value chain, from upstream exploration and oil depots to real-world power plant operations.",
+    "Learned strategies for energy transition toward Net Zero Emissions, clean energy technologies, and industrial Circular Living practices.",
+    "Strengthened analytical thinking, strategic planning, and cross-institutional teamwork through intensive group project brainstorming and presentations."
+  ]
+};
 
-/* รูปภาพ: src = ลิงก์รูป, caption = คำอธิบายใต้ภาพ, date = วันที่ */
+/* รูปภาพ: เชื่อมต่อตรงกับโฟลเดอร์ "วพศ" บน GitHub */
 const PHOTOS = [
-  {"src": "/_blob/e334db29b5a1b7b7247ae022c0f6e60b", "caption": {"th": "พิธีเปิดการอบรมหลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 (วพศ. 9) (E301)", "en": "Opening ceremony of the Energy Science Program for Students, Batch 9 (E301)"}, "date": {"th": "8 มิ.ย. 2569", "en": "8 Jun 2026"}},
-  {"src": "/_blob/b53fcac14c7d2e99bec445dff3c51a2e", "caption": {"th": "ศึกษาดูงานคลังน้ำมัน ถ่ายภาพหมู่หน้าถังเก็บน้ำมันและรถบรรทุกน้ำมัน", "en": "Site visit to an oil depot: group photo in front of the storage tanks and tanker trucks"}, "date": {"th": "9 มิ.ย. 2569", "en": "9 Jun 2026"}},
-  {"src": "/_blob/a8cc1b84a3d423f321162cc98b53fb74", "caption": {"th": "ภาพหมู่กับวิทยากรหลังการเรียนวิชา E302 ในห้องอบรม", "en": "Group photo with the speakers after the E302 session"}, "date": {"th": "8 มิ.ย. 2569", "en": "8 Jun 2026"}},
-  {"src": "/_blob/04f611c06093683c4cfee3146bd7b54e", "caption": {"th": "ภาพหมู่กับวิทยากรหลังการเรียนวิชา E303 ในห้องอบรม", "en": "Group photo with the speakers after the E303 session"}, "date": {"th": "9 มิ.ย. 2569", "en": "9 Jun 2026"}},
-  {"src": "/_blob/ff2e367945cdc96a50cd65bc52739e4a", "caption": {"th": "ศึกษาดูงานที่ OR Academy สถาบันพัฒนาศักยภาพผู้นำและธุรกิจ", "en": "Site visit at OR Academy, the leadership and business development institute"}, "date": {"th": "10 มิ.ย. 2569", "en": "10 Jun 2026"}},
-  {"src": "/_blob/2a655d3090c32ff1476ae59382161455", "caption": {"th": "รับฟังการบรรยายในห้องจัดแสดงของ PTT", "en": "Listening to a talk in the PTT exhibition room"}, "date": {"th": "10 มิ.ย. 2569", "en": "10 Jun 2026"}},
-  {"src": "/_blob/eff2cf93c08ee0ad1d5b7db61a073c34", "caption": {"th": "ศึกษาดูงานโรงไฟฟ้า ถ่ายภาพหมู่หน้าอาคารสำนักงาน บริษัท ผลิตไฟฟ้า นวนคร จำกัด", "en": "Power plant visit: group photo in front of the Nava Nakorn Electricity Generating Co., Ltd. office building"}, "date": {"th": "9 มิ.ย. 2569", "en": "9 Jun 2026"}},
-  {"src": "/_blob/f550a963f8132949bed86e551f11604f", "caption": {"th": "ศึกษาดูงานที่ Futurium ถ่ายภาพหมู่หน้าป้าย Let's Create Your Own Future", "en": "Site visit at Futurium: group photo in front of the Let’s Create Your Own Future banner"}, "date": {"th": "10 มิ.ย. 2569", "en": "10 Jun 2026"}},
-  {"src": "/_blob/b21f7677bd5333011a1b9fe78af809f8", "caption": {"th": "อบรมวิชา E305 Petrochemical & Circular Living ภาพหมู่ในห้องอบรม", "en": "E305 Petrochemical & Circular Living session: group photo in the training room"}, "date": {"th": "11 มิ.ย. 2569", "en": "11 Jun 2026"}},
-  {"src": "/_blob/b5c674f8692124c023a2fe6b114ceaa3", "caption": {"th": "อบรมวิชา E306 Accelerating Energy Transition Towards Net Zero Emissions ภาพหมู่ในห้องอบรม", "en": "E306 Accelerating Energy Transition Towards Net Zero Emissions session: group photo in the training room"}, "date": {"th": "11 มิ.ย. 2569", "en": "11 Jun 2026"}},
-  {"src": "/_blob/feaafaaedeeede8ac37ed3cd35d025c2", "caption": {"th": "อบรมวิชา E304 Oil Business ภาพหมู่ในห้องอบรม", "en": "E304 Oil Business session: group photo in the training room"}, "date": {"th": "11 มิ.ย. 2569", "en": "11 Jun 2026"}},
-  {"src": "/_blob/272f7229105af9f5dc2eb967eed8d7e7", "caption": {"th": "ภาพหมู่ผู้เข้าร่วมทั้งหมดหลังการนำเสนอโครงการกลุ่ม", "en": "Group photo of all participants after the group project presentation"}, "date": {"th": "12 มิ.ย. 2569", "en": "12 Jun 2026"}},
-  {"src": "/_blob/1183f34855c23bdce1ed234248a2f97a", "caption": {"th": "พิธีมอบประกาศนียบัตร", "en": "Certificate award ceremony"}, "date": {"th": "12 มิ.ย. 2569", "en": "12 Jun 2026"}}
+  {
+    "src": "วพศ/E301.jpg",
+    "caption": {
+      "th": "พิธีเปิดการอบรมหลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 (วพศ. 9) (E301)",
+      "en": "Opening ceremony of the Energy Science Program for Students, Batch 9 (E301)"
+    },
+    "date": { "th": "8 มิ.ย. 2569", "en": "8 Jun 2026" }
+  },
+  {
+    "src": "วพศ/oil.jpg",
+    "caption": {
+      "th": "ศึกษาดูงานคลังน้ำมัน ถ่ายภาพหมู่หน้าถังเก็บน้ำมันและรถบรรทุกน้ำมัน",
+      "en": "Site visit to an oil depot: group photo in front of the storage tanks and tanker trucks"
+    },
+    "date": { "th": "9 มิ.ย. 2569", "en": "9 Jun 2026" }
+  },
+  {
+    "src": "วพศ/E302.jpg",
+    "caption": {
+      "th": "ภาพหมู่กับวิทยากรหลังการเรียนวิชา E302 ในห้องอบรม",
+      "en": "Group photo with the speakers after the E302 session"
+    },
+    "date": { "th": "8 มิ.ย. 2569", "en": "8 Jun 2026" }
+  },
+  {
+    "src": "วพศ/E303.jpg",
+    "caption": {
+      "th": "ภาพหมู่กับวิทยากรหลังการเรียนวิชา E303 ในห้องอบรม",
+      "en": "Group photo with the speakers after the E303 session"
+    },
+    "date": { "th": "9 มิ.ย. 2569", "en": "9 Jun 2026" }
+  },
+  {
+    "src": "วพศ/OR.jpg",
+    "caption": {
+      "th": "ศึกษาดูงานที่ OR Academy สถาบันพัฒนาศักยภาพผู้นำและธุรกิจ",
+      "en": "Site visit at OR Academy, the leadership and business development institute"
+    },
+    "date": { "th": "10 มิ.ย. 2569", "en": "10 Jun 2026" }
+  },
+  {
+    "src": "วพศ/ptt.jpg",
+    "caption": {
+      "th": "รับฟังการบรรยายในห้องจัดแสดงของ PTT",
+      "en": "Listening to a talk in the PTT exhibition room"
+    },
+    "date": { "th": "10 มิ.ย. 2569", "en": "10 Jun 2026" }
+  },
+  {
+    "src": "วพศ/plant.jpg",
+    "caption": {
+      "th": "ศึกษาดูงานโรงไฟฟ้า ถ่ายภาพหมู่หน้าอาคารสำนักงาน บริษัท ผลิตไฟฟ้า นวนคร จำกัด",
+      "en": "Power plant visit: group photo in front of the Nava Nakorn Electricity Generating Co., Ltd. office building"
+    },
+    "date": { "th": "9 มิ.ย. 2569", "en": "9 Jun 2026" }
+  },
+  {
+    "src": "วพศ/Innovation.jpg",
+    "caption": {
+      "th": "ศึกษาดูงานที่ Futurium ถ่ายภาพหมู่หน้าป้าย Let's Create Your Own Future",
+      "en": "Site visit at Futurium: group photo in front of the Let’s Create Your Own Future banner"
+    },
+    "date": { "th": "10 มิ.ย. 2569", "en": "10 Jun 2026" }
+  },
+  {
+    "src": "วพศ/E305.jpg",
+    "caption": {
+      "th": "อบรมวิชา E305 Petrochemical & Circular Living ภาพหมู่ในห้องอบรม",
+      "en": "E305 Petrochemical & Circular Living session: group photo in the training room"
+    },
+    "date": { "th": "11 มิ.ย. 2569", "en": "11 Jun 2026" }
+  },
+  {
+    "src": "วพศ/E306.jpg",
+    "caption": {
+      "th": "อบรมวิชา E306 Accelerating Energy Transition Towards Net Zero Emissions ภาพหมู่ในห้องอบรม",
+      "en": "E306 Accelerating Energy Transition Towards Net Zero Emissions session: group photo in the training room"
+    },
+    "date": { "th": "11 มิ.ย. 2569", "en": "11 Jun 2026" }
+  },
+  {
+    "src": "วพศ/E304.jpg",
+    "caption": {
+      "th": "อบรมวิชา E304 Oil Business ภาพหมู่ในห้องอบรม",
+      "en": "E304 Oil Business session: group photo in the training room"
+    },
+    "date": { "th": "11 มิ.ย. 2569", "en": "11 Jun 2026" }
+  },
+  {
+    "src": "วพศ/รวมจบ.JPG",
+    "caption": {
+      "th": "ภาพหมู่ผู้เข้าร่วมทั้งหมดหลังการนำเสนอโครงการกลุ่ม",
+      "en": "Group photo of all participants after the group project presentation"
+    },
+    "date": { "th": "12 มิ.ย. 2569", "en": "12 Jun 2026" }
+  },
+  {
+    "src": "วพศ/รับเกียรติบัตร.JPG",
+    "caption": {
+      "th": "พิธีมอบประกาศนียบัตร",
+      "en": "Certificate award ceremony"
+    },
+    "date": { "th": "12 มิ.ย. 2569", "en": "12 Jun 2026" }
+  }
 ];
 
 /* ============================================================
@@ -233,14 +338,14 @@ const CONFIG = {
   location: { th: "นครราชสีมา ประเทศไทย", en: "Nakhon Ratchasima, Thailand" },
   linkedin: "https://www.linkedin.com/in/chirawat-kongsela-ab8495450/",
   github:   "https://github.com/jirawatkongsela-alt",
-  backUrl:  ""   /* ลิงก์เว็บหลักที่ปุ่มย้อนกลับจะพาไป (เว้นว่าง = ย้อนตามประวัติเบราว์เซอร์) */
+  backUrl:  "index.html#resume"   /* ลิงก์กลับไปยังหน้า Portfolio หลัก */
 };
 
 /* ============================================================
    3) ข้อความของหน้าเว็บ 2 ภาษา (ใช้กับ data-ui ใน HTML)
    ============================================================ */
 const UI = {
-  title:     { th: "บันทึกกิจกรรม",      en: "Activity log" },
+  title:     { th: "บันทึกกิจกรรม | Chirawat Kongsela", en: "Activity Log | Chirawat Kongsela" },
   eyebrow:   { th: "บันทึกกิจกรรม",      en: "Activity log" },
   back:      { th: "ย้อนกลับ",           en: "Back" },
   period:    { th: "ระยะเวลา",           en: "Duration" },
@@ -262,13 +367,11 @@ const UI = {
 const $ = selector => document.querySelector(selector);
 let lang = "th";
 
-/* เลือกข้อความตามภาษาปัจจุบัน: { th, en } -> ข้อความเดียว */
 function pick(text) {
   if (text && typeof text === "object") return text[lang] != null ? text[lang] : text.th;
   return text;
 }
 
-/* เดาภาษาจากที่อยู่ของเว็บก่อนหน้า เช่น /en/... หรือ ?lang=en */
 function langFromReferrer() {
   try {
     if (!document.referrer) return null;
@@ -283,7 +386,6 @@ function langFromReferrer() {
   return null;
 }
 
-/* ลำดับ: 1) #en/#th ในลิงก์  2) เว็บก่อนหน้า  3) ค่าที่เคยเลือก  4) ภาษาเบราว์เซอร์ */
 function detectLanguage() {
   const hash = location.hash.slice(1).toLowerCase();
   if (hash === "en" || hash === "th") return hash;
@@ -299,7 +401,6 @@ function detectLanguage() {
   return /^th/i.test(navigator.language || "th") ? "th" : "en";
 }
 
-/* เปลี่ยนภาษา (saveChoice = true เมื่อผู้ใช้กดปุ่มเอง) */
 function setLanguage(newLang, saveChoice) {
   if (newLang !== "th" && newLang !== "en") return;
   lang = newLang;
@@ -310,7 +411,6 @@ function setLanguage(newLang, saveChoice) {
   }
 }
 
-/* ใส่ข้อความตามภาษาให้ทั้งหน้า */
 function translatePage() {
   document.documentElement.lang = lang;
   document.title = UI.title[lang];
@@ -332,8 +432,6 @@ function translatePage() {
 /* ============================================================
    5) สร้างส่วนต่างๆ ของหน้า
    ============================================================ */
-
-/* รูปภาพ: สร้างกล่องรูป + คำอธิบาย + วันที่ ให้ครบทุกรูป (ทำครั้งเดียว) */
 function buildGallery() {
   const gallery = $("#gallery");
 
@@ -349,6 +447,13 @@ function buildGallery() {
       '</div>';
 
     const shot = item.querySelector(".shot");
+    const img  = item.querySelector("img");
+
+    // แสดงกรอบแจ้งเตือนหากยังไม่ได้วางไฟล์รูปภาพในโฟลเดอร์
+    img.addEventListener("error", () => {
+      shot.innerHTML = '<div class="ph">🖼️ ' + photo.src + '</div>';
+    });
+
     shot.addEventListener("click", event => { event.stopPropagation(); openLightbox(index); });
     shot.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openLightbox(index); }
@@ -358,19 +463,18 @@ function buildGallery() {
   });
 }
 
-/* รูปภาพ: ใส่ข้อความตามภาษา (เรียกทุกครั้งที่เปลี่ยนภาษา) */
 function translateGallery() {
   PHOTOS.forEach((photo, index) => {
     const item = $("#gallery").children[index];
     const caption = pick(photo.caption);
-    item.querySelector("img").alt = caption;
+    const img = item.querySelector("img");
+    if (img) img.alt = caption;
     item.querySelector(".shot").setAttribute("aria-label", UI.enlarge[lang] + ": " + caption);
     item.querySelector(".t").textContent = caption;
     item.querySelector(".d").textContent = pick(photo.date);
   });
 }
 
-/* สิ่งที่ได้เรียนรู้: สร้างรายการเป็นข้อๆ (ทำครั้งเดียว) */
 function buildLearnedList() {
   LEARNED.th.forEach(() => {
     const item = document.createElement("li");
@@ -385,7 +489,6 @@ function translateLearnedList() {
   });
 }
 
-/* ลิงก์ "สถาบันวิทยาการพลังงาน" ในส่วนข้อมูลเพิ่มเติม */
 function setupMoreLink() {
   $("#more-link").href = ACTIVITY.linkUrl;
 }
@@ -438,37 +541,31 @@ function setupContactLinks() {
    8) ปุ่มและเหตุการณ์ต่างๆ
    ============================================================ */
 function setupButtons() {
-  /* ปุ่มย้อนกลับ */
   $("#back-button").addEventListener("click", () => {
     if (CONFIG.backUrl) location.assign(CONFIG.backUrl);
     else history.back();
   });
 
-  /* ปุ่มเปลี่ยนภาษา TH / EN */
   document.querySelectorAll("#lang-switch button").forEach(button => {
     button.addEventListener("click", () => setLanguage(button.dataset.lang, true));
   });
 
-  /* ปิดภาพขยาย: คลิก หรือกด Esc */
   $("#lb").addEventListener("click", closeLightbox);
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !$("#lb").hidden) closeLightbox();
   });
 
-  /* เว็บหลักเปลี่ยน #en / #th ในลิงก์ */
   window.addEventListener("hashchange", () => {
     const hash = location.hash.slice(1).toLowerCase();
     if ((hash === "en" || hash === "th") && hash !== lang) setLanguage(hash, false);
   });
 
-  /* เว็บหลักที่ฝังหน้านี้ไว้ ส่งภาษามาได้: iframe.contentWindow.postMessage({ type: "setLang", lang: "en" }, "*") */
   window.addEventListener("message", event => {
     const data = event.data;
     if (data && data.type === "setLang") setLanguage(data.lang, false);
   });
 }
 
-/* ส่วนต่างๆ ค่อยๆ เลื่อนขึ้นมาเมื่อเลื่อนหน้าถึง */
 function setupReveal() {
   const items = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) { items.forEach(item => item.classList.add("in")); return; }
