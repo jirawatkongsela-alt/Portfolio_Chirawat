@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>บันทึกกิจกรรม</title>
+<title>stea9</title>
 <meta name="claude:search" content="เว็บแสดงกิจกรรมหลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่น 9 มีภาพหมู่และภาพศึกษาดูงานเรียงต่อกันพร้อมคำอธิบายใต้ภาพ ระยะเวลา สถานที่ ผู้จัด สิ่งที่ได้เรียนรู้ ข้อมูลเพิ่มเติม และปุ่มลิงก์ ใช้เป็นแฟ้มสะสมงานหรือบันทึกกิจกรรม มีปุ่มสลับภาษาไทยและอังกฤษ และเปลี่ยนภาษาตามเว็บก่อนหน้าได้">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -233,7 +233,7 @@ const CONFIG = {
   location: { th: "นครราชสีมา ประเทศไทย", en: "Nakhon Ratchasima, Thailand" },
   linkedin: "https://www.linkedin.com/in/chirawat-kongsela-ab8495450/",
   github:   "https://github.com/jirawatkongsela-alt",
-  backUrl:  "https://portfoliochirawat.vercel.app/#resume"   /* ลิงก์เว็บหลักที่ปุ่มย้อนกลับจะพาไป (เว้นว่าง = ย้อนตามประวัติเบราว์เซอร์) */
+  backUrl:  "https://jirawatkongsela-alt.github.io/Portfolio_Chirawat/#resume"   /* ลิงก์เว็บหลักที่ปุ่มย้อนกลับจะพาไป (เว้นว่าง = ย้อนตามประวัติเบราว์เซอร์) */
 };
 
 /* ============================================================
@@ -285,6 +285,9 @@ function langFromReferrer() {
 
 /* ลำดับ: 1) #en/#th ในลิงก์  2) เว็บก่อนหน้า  3) ค่าที่เคยเลือก  4) ภาษาเบราว์เซอร์ */
 function detectLanguage() {
+  const query = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+  if (query === "en" || query === "th") return query;
+  
   const hash = location.hash.slice(1).toLowerCase();
   if (hash === "en" || hash === "th") return hash;
 
