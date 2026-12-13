@@ -443,9 +443,10 @@ function setupContactLinks() {
 function setupButtons() {
   /* ปุ่มย้อนกลับ */
   $("#back-button").addEventListener("click", () => {
-    if (CONFIG.backUrl) location.assign(CONFIG.backUrl);
-    else history.back();
-  });
+  const cameFromAnotherPage = document.referrer && history.length > 1;
+  if (cameFromAnotherPage) history.back();
+  else if (CONFIG.backUrl) location.assign(CONFIG.backUrl);
+});
 
   /* ปุ่มเปลี่ยนภาษา TH / EN */
   document.querySelectorAll("#lang-switch button").forEach(button => {
