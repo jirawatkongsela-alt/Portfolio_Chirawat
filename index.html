@@ -533,15 +533,20 @@ function renderSkills() {
 
 // 5.4 สร้างรายการเรซูเม่ (ใช้ร่วมกันทั้งการศึกษาและกิจกรรม)
 function resumeItemsHtml(items) {
-  return items.map(item => `
-    <div class="resume-item">
-      <time>${item.date}</time>
-      <div><b>${item.title}</b><span>${item.place}</span></div>
-      ${item.url ? `
-      <a class="resume-arrow" href="${item.url}" target="_blank" rel="noopener noreferrer" aria-label="${TEXT[currentLang].moreDetails}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>` : ""}
-    </div>`).join("");
+  return items.map(item => {
+    const isExternal = /^https?:\/\//.test(item.url) && !item.url.includes("jirawatkongsela-alt.github.io/Portfolio_Chirawat/");
+    const targetAttr = isExternal ? `target="_blank" rel="noopener noreferrer"` : "";
+
+    return `
+      <div class="resume-item">
+        <time>${item.date}</time>
+        <div><b>${item.title}</b><span>${item.place}</span></div>
+        ${item.url ? `
+        <a class="resume-arrow" href="${item.url}" ${targetAttr} aria-label="${TEXT[currentLang].moreDetails || item.title}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>` : ""}
+      </div>`;
+  }).join("");
 }
 
 function renderResume() {
