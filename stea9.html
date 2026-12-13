@@ -130,7 +130,7 @@ h2{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:700}
 <div class="wrap">
 
   <!-- ส่วนหัว: ชื่อกิจกรรม -->
-  <div class="eyebrow" data-ui="eyebrow"></div>
+  <!-- <div class="eyebrow" data-ui="eyebrow"></div> -->
   <h1 data-activity="title"></h1>
 
   <!-- รายละเอียด: ระยะเวลา / สถานที่ / จัดโดย -->
@@ -316,7 +316,12 @@ function setLanguage(newLang, saveChoice) {
 /* ใส่ข้อความตามภาษาให้ทั้งหน้า */
 function translatePage() {
   document.documentElement.lang = lang;
-  document.title = UI.title[lang];
+  if (UI.title) document.title = UI.title[lang];
+
+  document.querySelectorAll("[data-ui]").forEach(el => {
+    const item = UI[el.dataset.ui];
+    if (item) el.textContent = item[lang];
+  });
 
   document.querySelectorAll("[data-ui]").forEach(el => { el.textContent = UI[el.dataset.ui][lang]; });
   document.querySelectorAll("[data-activity]").forEach(el => { el.textContent = pick(ACTIVITY[el.dataset.activity]); });
